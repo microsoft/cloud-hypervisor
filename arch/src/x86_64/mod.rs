@@ -641,7 +641,7 @@ pub fn generate_common_cpuid(
     };
 
     // Update some existing CPUID
-    for entry in cpuid.as_mut_slice().iter_mut() {
+    for entry in cpuid.iter_mut() {
         #[allow(unused_unsafe)]
         match entry.function {
             // Clear AMX related bits if the AMX feature is not enabled
