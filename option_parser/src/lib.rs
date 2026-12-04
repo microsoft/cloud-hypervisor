@@ -30,7 +30,7 @@ use std::collections::HashMap;
 use std::fmt::{Display, Write};
 use std::num::ParseIntError;
 use std::str::FromStr;
-use std::{mem, result};
+use std::mem;
 
 use thiserror::Error;
 
