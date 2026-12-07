@@ -19,7 +19,7 @@ use libfuzzer_sys::{fuzz_target, Corpus};
 fuzz_target!(|bytes: &[u8]| -> Corpus {
     let shm = memfd_create(&ffi::CString::new("fuzz").unwrap(), 0).unwrap();
     let mut disk_file: File = unsafe { File::from_raw_fd(shm) };
-    disk_file.write_all(&bytes[..]).unwrap();
+    disk_file.write_all(bytes).unwrap();
     disk_file.seek(SeekFrom::Start(0)).unwrap();
 
     let mut vhdx = match Vhdx::new(disk_file, false) {
@@ -27,9 +27,9 @@ fuzz_target!(|bytes: &[u8]| -> Corpus {
         Err(_) => return Corpus::Reject,
     };
 
-    if matches!(vhdx.seek(SeekFrom::Start(0)).is_err(), true) {
+    if vhdx.seek(SeekFrom::Start(0)).is_err() {
         return Corpus::Reject;
-    };
+    }
 
     let mut offset = 0;
     while offset < bytes.len() {
@@ -38,9 +38,9 @@ fuzz_target!(|bytes: &[u8]| -> Corpus {
         offset += data.len();
     }
 
-    if matches!(vhdx.seek(SeekFrom::Start(0)).is_err(), true) {
+    if vhdx.seek(SeekFrom::Start(0)).is_err() {
         return Corpus::Reject;
-    };
+    }
 
     offset = 0;
     while offset < bytes.len() {

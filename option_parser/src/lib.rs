@@ -28,6 +28,7 @@
 
 use std::collections::HashMap;
 use std::fmt::{Display, Write};
+use std::mem;
 use std::num::ParseIntError;
 use std::str::FromStr;
 
@@ -103,8 +104,7 @@ fn split_commas(s: &str) -> OptionParserResult<Vec<String>> {
                 opened_brackets -= 1;
             }
             ',' if opened_brackets == 0 => {
-                list.push(current);
-                current = String::new();
+                list.push(mem::take(&mut current));
                 continue;
             }
             _ => {}
